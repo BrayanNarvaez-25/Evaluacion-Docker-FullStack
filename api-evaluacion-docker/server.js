@@ -1,9 +1,10 @@
 const express = require('express');
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
+const ENTORNO = process.env.ENTORNO;
 
 app.get('/', (req, res) => {
-  res.json({ nombre: 'Inventario Express', descripcion: 'API de evaluación Docker' });
+  res.json({ nombre: 'Inventario Express', descripcion: 'API de evaluación Docker', entorno: ENTORNO });
 });
 
 app.get('/estado', (req, res) => {
@@ -11,5 +12,5 @@ app.get('/estado', (req, res) => {
 });
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`API escuchando en el puerto ${PORT}`);
+  console.log(`API escuchando en el puerto ${PORT} (entorno: ${ENTORNO})`);
 });
